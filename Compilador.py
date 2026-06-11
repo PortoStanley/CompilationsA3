@@ -2,60 +2,113 @@ import streamlit as st
 
 referencias_linguagens = {
     "C#": {
-        "using System": 5,
-        "Console.WriteLine": 5,
-        "namespace": 4,
-        "static void Main": 5,
-        "string[] args": 2,
-        "public class": 1,
-        "void": 1
+        "using System": 6,
+        "Console.WriteLine": 7,
+        "namespace ": 5,
+        "static void Main": 6,
+        "string[] args": 4,
+        "public class": 3,
+        "private ": 2,
+        "new List<": 4,
+        "GetComponent<": 5,
+        "MonoBehaviour": 6
     },
 
     "Java": {
-        "public static void main": 6,
-        "System.out.println": 6,
-        "String[] args": 4,
-        "public class": 1,
-        "void": 1,
-        "new ": 1
+        "public static void main": 7,
+        "System.out.println": 7,
+        "String[] args": 5,
+        "import java.": 6,
+        "Scanner ": 4,
+        "ArrayList<": 4,
+        "extends ": 3,
+        "implements ": 3,
+        "new Scanner": 5
     },
 
     "Python": {
-        "def ": 5,
-        "print(": 4,
+        "def ": 6,
+        "print(": 5,
         "import ": 2,
         "from ": 2,
-        "elif": 3,
-        "self": 3,
-        "None": 4,
-        "True": 2,
-        "False": 2
+        "elif": 4,
+        "self": 4,
+        "None": 5,
+        "True": 3,
+        "False": 3,
+        "__init__": 6,
+        "range(": 4
     },
 
     "HTML": {
-        "<!DOCTYPE html": 6,
-        "<html": 5,
-        "<head": 4,
-        "<body": 4,
-        "<div": 3,
-        "</html>": 5,
-        "</body>": 4
+        "<!DOCTYPE html": 8,
+        "<html": 7,
+        "<head": 5,
+        "<body": 5,
+        "<div": 4,
+        "<p>": 3,
+        "<h1": 4,
+        "</html>": 7,
+        "</body>": 6
+    },
+
+    "JavaScript": {
+        "function ": 6,
+        "console.log": 7,
+        "let ": 5,
+        "const ": 5,
+        "var ": 4,
+        "document.querySelector": 7,
+        "document.getElementById": 7,
+        "addEventListener": 6,
+        "=>": 5,
+        "JSON.stringify": 5
+    },
+
+    "CSS": {
+        "background-color": 7,
+        "font-size": 6,
+        "color:": 4,
+        "margin:": 5,
+        "padding:": 5,
+        "display: flex": 7,
+        "justify-content": 6,
+        "align-items": 6,
+        "border-radius": 6,
+        "@media": 7
+    },
+
+    "PHP": {
+        "<?php": 9,
+        "echo ": 6,
+        "$_POST": 7,
+        "$_GET": 7,
+        "$_SESSION": 7,
+        "include ": 5,
+        "require ": 5,
+        "function ": 3,
+        "->": 5,
+        "mysqli_connect": 7
     }
 }
 #^^ dicionarios para guardar referencias das linguagens ^^
-c
 
 def analisar_codigo(codigo):
     pontos = {
         "C#": 0,
         "Java": 0,
         "Python": 0,
-        "HTML": 0
+        "HTML": 0,
+        "JavaScript": 0,
+        "CSS": 0,
+        "PHP": 0
     }
+
+    codigo_minusculo = codigo.lower()
 
     for linguagem, referencias in referencias_linguagens.items():
         for referencia, peso in referencias.items():
-            if referencia.lower() in codigo.lower():
+            if referencia.lower() in codigo_minusculo:
                 pontos[linguagem] += peso
 
     total = sum(pontos.values())
@@ -64,7 +117,10 @@ def analisar_codigo(codigo):
         "C#": 0,
         "Java": 0,
         "Python": 0,
-        "HTML": 0
+        "HTML": 0,
+        "JavaScript": 0,
+        "CSS": 0,
+        "PHP": 0
     }
 
     if total > 0:
@@ -92,14 +148,20 @@ porcentagens = {
     "C#": 0,
     "Java": 0,
     "Python": 0,
-    "HTML": 0
+    "HTML": 0,
+    "JavaScript": 0,
+    "CSS": 0,
+    "PHP": 0
 }
 
 pontos = {
     "C#": 0,
     "Java": 0,
     "Python": 0,
-    "HTML": 0
+    "HTML": 0,
+    "JavaScript": 0,
+    "CSS": 0,
+    "PHP": 0
 }
 
 if st.button("Analisar"):
