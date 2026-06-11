@@ -20,7 +20,7 @@ referencias_linguagens = {
         "String[] args": 5,
         "import java.": 6,
         "Scanner ": 4,
-        "ArrayList<": 4,
+        "ArrayList<>": 4,
         "extends ": 3,
         "implements ": 3,
         "new Scanner": 5
@@ -28,7 +28,7 @@ referencias_linguagens = {
 
     "Python": {
         "def ": 6,
-        "print(": 5,
+        "print()": 5,
         "import ": 2,
         "from ": 2,
         "elif": 4,
@@ -37,17 +37,17 @@ referencias_linguagens = {
         "True": 3,
         "False": 3,
         "__init__": 6,
-        "range(": 4
+        "range()": 4
     },
 
     "HTML": {
-        "<!DOCTYPE html": 8,
-        "<html": 7,
-        "<head": 5,
-        "<body": 5,
-        "<div": 4,
+        "<!DOCTYPE html>": 8,
+        "<html>": 7,
+        "<head>": 5,
+        "<body>": 5,
+        "<div>": 4,
         "<p>": 3,
-        "<h1": 4,
+        "<h1>": 4,
         "</html>": 7,
         "</body>": 6
     },
